@@ -5,15 +5,22 @@ import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Entry from '../components/Entry.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import ShowMore from '../components/ShowMore.astro';
+import Collapsible from '../components/Collapsible.astro';
 import Footer from '../components/Footer.astro';
-import { aiTools, education, experience, profile, projects, research, skills } from '../data/cv';
+import {
+  aiTools,
+  education,
+  experience,
+  profile,
+  projects,
+  research,
+  skills,
+  type Entry as EntryData,
+  type Project,
+  type SkillGroup,
+} from '../data/cv';
 
 const sections = ['research', 'experience', 'projects', 'built-with-ai', 'education', 'skills'];
-
-// Show the first few projects; the rest sit behind a "Show more" button.
-const featuredProjects = projects.slice(0, 3);
-const moreProjects = projects.slice(3);
 ---
 
 <Base title={profile.name} description={profile.description}>
@@ -22,46 +29,45 @@ const moreProjects = projects.slice(3);
     <Hero />
 
     <Section id="research">
-      {research.map((entry) => <Entry entry={entry} />)}
+      <Collapsible id="research" items={research} listClass="entries">
+        {(entry: EntryData) => <Entry entry={entry} />}
+      </Collapsible>
     </Section>
 
     <Section id="experience">
-      {experience.map((entry) => <Entry entry={entry} />)}
+      <Collapsible id="experience" items={experience} listClass="entries">
+        {(entry: EntryData) => <Entry entry={entry} />}
+      </Collapsible>
     </Section>
 
     <Section id="projects">
-      <div class="card-grid">
-        {featuredProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
-      {moreProjects.length > 0 && (
-        <ShowMore id="more-projects" count={moreProjects.length}>
-          <div class="card-grid">
-            {moreProjects.map((project) => <ProjectCard project={project} />)}
-          </div>
-        </ShowMore>
-      )}
+      <Collapsible id="projects" items={projects} listClass="card-grid">
+        {(project: Project) => <ProjectCard project={project} />}
+      </Collapsible>
     </Section>
 
     <Section id="built-with-ai">
       <p class="section-intro">{aiTools.intro}</p>
-      <div class="card-grid">
-        {aiTools.apps.map((app) => <ProjectCard project={app} />)}
-      </div>
+      <Collapsible id="built-with-ai" items={aiTools.apps} listClass="card-grid">
+        {(app: Project) => <ProjectCard project={app} />}
+      </Collapsible>
     </Section>
 
     <Section id="education">
-      {education.map((entry) => <Entry entry={entry} />)}
+      <Collapsible id="education" items={education} listClass="entries">
+        {(entry: EntryData) => <Entry entry={entry} />}
+      </Collapsible>
     </Section>
 
     <Section id="skills">
-      <dl class="skills">
-        {skills.map((group) => (
+      <Collapsible id="skills" items={skills} listClass="skills" listTag="dl">
+        {(group: SkillGroup) => (
           <div class="skill-row">
             <dt class="mono">{group.label}</dt>
             <dd>{group.items.join(' · ')}</dd>
           </div>
-        ))}
-      </dl>
+        )}
+      </Collapsible>
     </Section>
   </main>
   <Footer />

@@ -396,8 +396,9 @@ a:hover {
   color: var(--muted);
 }
 
-.entry + .entry {
-  margin-top: 2rem;
+.entries {
+  display: grid;
+  gap: 2rem;
 }
 
 .entry-head {
@@ -523,8 +524,17 @@ a:hover {
 
 /* ---------- Show more ---------- */
 
+/* Match the gap of the list the hidden items continue. */
 .show-more-content {
   margin-top: 1rem;
+}
+
+.show-more-content:has(> .entries) {
+  margin-top: 2rem;
+}
+
+.show-more-content:has(> .skills) {
+  margin-top: 0.9rem;
 }
 
 .show-more {

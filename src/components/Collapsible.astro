@@ -1,0 +1,34 @@
+---
+import ShowMore from './ShowMore.astro';
+
+interface Props {
+  id: string;
+  items: unknown[];
+  listClass: string;
+  listTag?: 'div' | 'dl';
+  limit?: number;
+}
+
+const { id, items, listClass, listTag: List = 'div', limit = 3 } = Astro.props;
+
+// The default slot is a function of one item: render it once per item.
+const rendered: string[] = [];
+for (const item of items) {
+  rendered.push((await Astro.slots.render('default', [item])) ?? '');
+}
+
+// Only lists longer than the limit get a "Show more" button.
+const visible = rendered.slice(0, limit);
+const hidden = rendered.slice(limit);
+---
+
+<List class={listClass}>
+  {visible.map((html) => <Fragment set:html={html} />)}
+</List>
+{hidden.length > 0 && (
+  <ShowMore id={`more-${id}`} count={hidden.length}>
+    <List class={listClass}>
+      {hidden.map((html) => <Fragment set:html={html} />)}
+    </List>
+  </ShowMore>
+)}
