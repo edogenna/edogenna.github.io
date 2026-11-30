@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  count: number;
+}
+
+const { id, count } = Astro.props;
+---
+
+<div id={id} class="show-more-content" hidden>
+  <slot />
+</div>
+<button class="button show-more" type="button" aria-expanded="false" aria-controls={id}>
+  <span class="show-more-label">Show {count} more</span>
+  <span class="show-less-label">Show less</span>
+  <Icon name="chevron" />
+</button>
+
+<!-- Without JavaScript the button can't work, so show everything instead. -->
+<noscript>
+  <style is:inline>
+    .show-more-content[hidden] { display: block; }
+    .show-more { display: none; }
+  </style>
+</noscript>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.show-more').forEach((button) => {
+    const content = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!content) return;
+
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      content.hidden = expanded;
+      // After collapsing, keep the button in view so the page doesn't jump away.
+      if (expanded) button.scrollIntoView({ block: 'nearest' });
+    });
+  });
+</script>

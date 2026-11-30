@@ -521,6 +521,38 @@ a:hover {
   margin-top: 0.8rem;
 }
 
+/* ---------- Show more ---------- */
+
+.show-more-content {
+  margin-top: 1rem;
+}
+
+.show-more {
+  width: 100%;
+  justify-content: center;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.show-more .icon {
+  transition: transform 0.2s;
+}
+
+.show-more[aria-expanded='true'] .icon {
+  transform: rotate(180deg);
+}
+
+.show-more[aria-expanded='true'] .show-more-label,
+.show-more[aria-expanded='false'] .show-less-label {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-more .icon {
+    transition: none;
+  }
+}
+
 /* ---------- Skills ---------- */
 
 .skills {
