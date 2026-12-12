@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Tags from './Tags.astro';
 import type { Entry } from '../data/cv';
 
 interface Props {
@@ -27,11 +28,7 @@ const { org, role, period, location, href, tags, bullets } = Astro.props.entry;
     {role}
     {location && <span class="entry-location"> · {location}</span>}
   </p>
-  {tags && (
-    <ul class="tags" aria-label="Technologies">
-      {tags.map((tag) => <li>{tag}</li>)}
-    </ul>
-  )}
+  {tags && <Tags tags={tags} />}
   <ul class="entry-bullets">
     {bullets.map((bullet) => <li>{bullet}</li>)}
   </ul>

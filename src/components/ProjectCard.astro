@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Tags from './Tags.astro';
 import type { Project } from '../data/cv';
 
 interface Props {
@@ -22,7 +23,5 @@ const external = href?.startsWith('http');
     )}
   </h3>
   <p class="card-description">{description}</p>
-  <ul class="tags" aria-label="Technologies">
-    {tags.map((tag) => <li>{tag}</li>)}
-  </ul>
+  <Tags tags={tags} />
 </article>

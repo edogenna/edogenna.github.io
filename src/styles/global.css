@@ -9,6 +9,9 @@
   --border: #e4e4e0;
   --accent: #0f7a5c;
   --accent-soft: #e3f1ec;
+  /* Second color, for paths, commands and tags. */
+  --blue: #1d5fc4;
+  --tint: 9%;
   --header-bg: rgb(251 251 249 / 0.85);
 
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -27,6 +30,8 @@
     --border: #262a2f;
     --accent: #4fd1a5;
     --accent-soft: #15302a;
+    --blue: #7cb7ff;
+    --tint: 16%;
     --header-bg: rgb(14 16 18 / 0.85);
   }
 }
@@ -40,6 +45,8 @@
   --border: #262a2f;
   --accent: #4fd1a5;
   --accent-soft: #15302a;
+  --blue: #7cb7ff;
+  --tint: 16%;
   --header-bg: rgb(14 16 18 / 0.85);
 }
 
@@ -216,8 +223,8 @@ a:hover {
 }
 
 .site-header nav a:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) var(--tint), transparent);
 }
 
 .theme-toggle {
@@ -280,6 +287,10 @@ a:hover {
   font-size: 0.9rem;
   color: var(--accent);
   margin-bottom: 0.75rem;
+}
+
+.cmd {
+  color: var(--blue);
 }
 
 .cursor {
@@ -381,6 +392,7 @@ a:hover {
 .section-title {
   font-size: 0.95rem;
   font-weight: 600;
+  color: var(--blue);
   margin-bottom: 1.5rem;
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--border);
@@ -437,7 +449,7 @@ a:hover {
 }
 
 .entry-period {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -480,8 +492,8 @@ a:hover {
 .tags li {
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--blue) var(--tint), transparent);
+  color: var(--blue);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   line-height: 1.6;
@@ -531,10 +543,6 @@ a:hover {
 
 .show-more-content:has(> .entries) {
   margin-top: 2rem;
-}
-
-.show-more-content:has(> .skills) {
-  margin-top: 0.9rem;
 }
 
 .show-more {

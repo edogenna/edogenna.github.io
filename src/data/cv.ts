@@ -32,13 +32,14 @@ export interface SkillGroup {
 export const profile = {
   name: 'Edoardo Gennaretti',
   tagline: 'MS Computer Science @ UIC & PoliMi · Security research',
-  location: 'Chicago, USA',
+  location: 'Chicago, IL',
   bio: [
-    'I’m a Computer Science master’s student in the UIC–Politecnico di Milano double degree, working on systems and AI security.',
-    'I fuzz EV-charging protocols at the Systems and Internet Security Lab, study how malicious skills can hijack AI agents for my thesis, and spend the rest of my time playing, building and organizing CTFs.',
+    'I am a Computer Science master’s student in the double degree program between UIC and Politecnico di Milano.',
+    'For my thesis I study how malicious skills can hijack AI agents, and how to stop them. I also play CTFs, where I was a CyberChallenge.IT national finalist, and write challenges for the ones I help organize.',
+    'I am looking for an internship or a full-time role in security or software engineering. I can start an internship at any time, so feel free to get in touch.',
   ],
   description:
-    'Edoardo Gennaretti — MS Computer Science student at UIC and Politecnico di Milano working on systems and AI security, fuzzing and CTFs.',
+    'Personal site of Edoardo Gennaretti, an MS Computer Science student at UIC and Politecnico di Milano working on systems and AI security, fuzzing and CTFs.',
 };
 
 export const links: Link[] = [
@@ -50,24 +51,24 @@ export const links: Link[] = [
 
 export const research: Entry[] = [
   {
-    org: 'Master’s Thesis — Security of AI Agents',
+    org: 'Master’s Thesis: Security of AI Agents',
     role: 'UIC & Politecnico di Milano',
     period: 'In progress',
     tags: ['Python', 'MCP', 'OpenClaw'],
     bullets: [
-      'Investigating security risks in AI agent frameworks, focusing on OpenClaw and MCP skills.',
-      'Analyzing how malicious skills can exploit and manipulate AI agents, and developing access controls to mitigate these risks.',
+      'Studying the security of AI agent frameworks, starting from OpenClaw and its ecosystem of third-party MCP skills.',
+      'Analyzing how a malicious skill can exploit and manipulate an agent, and building access controls to stop it.',
     ],
   },
   {
     org: 'Discovery Partners Institute (DPI)',
     role: 'Graduate Student Researcher · Systems and Internet Security Lab',
     period: 'Nov 2025 – Present',
-    location: 'Chicago, USA',
+    location: 'Chicago, IL',
     tags: ['Python', 'Fuzzing', 'OCPP'],
     bullets: [
-      'Contributing to OCPPStorm, a security testing framework developed at SISL.',
-      'Extending its fuzzing support to additional EV-charging protocols.',
+      'Contributing to OCPPStorm, a fuzzing framework that finds vulnerabilities in OCPP, the protocol between EV chargers and servers.',
+      'Extending it in Python so it can test other EV charging protocols too.',
     ],
   },
 ];
@@ -77,11 +78,11 @@ export const experience: Entry[] = [
     org: 'UIC Capture the Flame',
     role: 'Organizer & Challenge Author',
     period: 'Oct 2025 – Apr 2026',
-    location: 'Chicago, USA',
+    location: 'Chicago, IL',
     href: 'https://github.com/edogenna/Capture-The-Flame/tree/main',
     bullets: [
-      'Co-organized a city-wide CTF at UIC with 100+ participants and helped run its infrastructure.',
-      'Designed and tested reverse engineering and cryptography challenges.',
+      'Co-organized a city-wide CTF at UIC with 100+ participants from Chicago-area universities and helped run its infrastructure.',
+      'Designed 5 beginner-level challenges in reverse engineering and cryptography for students new to cybersecurity, and tested many more.',
     ],
   },
   {
@@ -91,9 +92,8 @@ export const experience: Entry[] = [
     location: 'Milan, Italy',
     href: 'https://cyberchallenge.it/',
     bullets: [
-      'Selected from 250+ candidates as one of the top 6 students to represent PoliMi at the national final.',
-      '12-week training program in cryptography, web, software and network security, and malware analysis.',
-      'Competed in the national Attack/Defense final, focusing on binary exploitation and reverse engineering.',
+      'One of 6 students, out of 250+ at PoliMi, chosen to represent the university at the national Attack/Defense final.',
+      'Completed 12 weeks of training in cryptography, web and network security, and malware analysis, with a focus on binary exploitation.',
     ],
   },
   {
@@ -103,75 +103,75 @@ export const experience: Entry[] = [
     location: 'Milan, Italy',
     href: 'https://enhanceuniversity.eu/challenge-winners/#:~:text=2%2C%20Team%209-,Atmosia,-Atmosia%20provides%20a',
     bullets: [
-      'Co-founded a ClimateTech start-up building a network of IoT sensors for air-pollution monitoring in Milan.',
-      'Won a €35,000 grant and a one-year incubation in a competition run by Enhance, an alliance of European technical universities.',
-      'Developed the C software for real-time data acquisition from multiple types of environmental sensors.',
+      'Co-founded a ClimateTech start-up building a personal IoT device, so people could see how much pollution was in the air around them.',
+      'Raised €35,000 in grant funding and won a one-year incubation at the ENHANCE Challenge, run by an alliance of European tech universities.',
+      'Wrote the embedded C firmware that reads the sensors in real time (PM2.5, TVOC, temperature, humidity, etc.), and the dashboard that shows the data.',
     ],
   },
 ];
 
 export const projects: Project[] = [
   {
-    title: 'Capture the Flame — CTF Challenges',
+    title: 'Capture the Flame: CTF Challenges',
     href: 'https://github.com/edogenna/Capture-The-Flame/tree/main',
     tags: ['C', 'Python', 'Reverse engineering', 'Crypto'],
     description:
-      'Five challenges I wrote for UIC’s intercollegiate CTF: two C crackmes (a product-key checker with checksum and XOR constraints, and a flag check split across functions), an XOR-obfuscated “firewall” password, a Python payload hidden behind Fernet encryption, and a SHA-256 password-cracking task.',
+      'Five challenges I wrote for UIC’s intercollegiate CTF: three C crackmes (a product-key checker with checksum and XOR constraints, a flag check split across functions, and a password hidden with XOR), a Python payload hidden behind Fernet encryption, and a SHA-256 password-cracking task.',
   },
   {
-    title: 'Artificial Neural Networks & Deep Learning',
+    title: 'Deep Learning: Image Classification & Segmentation',
     href: 'https://github.com/edogenna/Artificial-Neural-Network-and-Deep-Learning',
     tags: ['Python', 'TensorFlow', 'Keras'],
     description:
-      'A blood-cell image classifier reaching 0.86 accuracy after iterating over 10+ architectures (ConvNeXtBase, Inception modules) with RandAug augmentation, plus a from-scratch transformer UNet for grayscale image segmentation at 0.70 mIoU.',
+      'Two image models built in a team of four. The first sorts blood cells into 8 classes with 0.86 accuracy: we fine-tuned ConvNeXtBase after testing 10+ architectures with RandAug. The second, a transformer UNet written from scratch, segments grayscale images of Martian terrain at 0.70 mIoU with custom post-processing.',
   },
   {
     title: 'My Shelfie',
     href: 'https://github.com/edogenna/My-Shelfie-progetto-ing-sw-22-23',
     tags: ['Java', 'RMI', 'Sockets', 'JUnit'],
     description:
-      'A multiplayer Java version of the board game, built in a team of four: client and server over both RMI and sockets, CLI and GUI, save/load persistence and disconnection resilience on an MVC design.',
+      'A multiplayer Java version of the board game, built in a team of four. Players connect over RMI or sockets and can use either a CLI or a GUI. Games can be saved and reloaded, and a player who disconnects can rejoin. The code follows the MVC pattern, and the game logic is tested with JUnit.',
   },
   {
     title: 'Wordle in C',
     href: 'https://github.com/edogenna/Wordle-Game-Project-API-2022',
     tags: ['C11', 'Data structures', 'Valgrind'],
     description:
-      'Wordle in C11, tuned to meet strict memory and speed benchmarks. A custom BST + linked-list structure filters thousands of admissible words in real time as constraints evolve; debugged with Valgrind, AddressSanitizer and GDB.',
+      'Wordle in C11, tuned to pass strict memory and speed limits. A custom binary search tree with linked lists filters thousands of admissible words in real time after each guess. I debugged it with Valgrind, AddressSanitizer and GDB.',
   },
   {
     title: 'MasterZ Solana',
     href: 'https://github.com/edogenna/MasterZ-Solana',
     tags: ['TypeScript', 'Solana', 'web3.js', 'SPL Token'],
     description:
-      'TypeScript scripts from the MasterZ Solana course that walk through the token lifecycle on devnet: generating a keypair, requesting an airdrop, creating an SPL token mint, minting to an associated token account and transferring tokens to a new wallet.',
+      'TypeScript scripts from the MasterZ Solana course that go through the life of a token on devnet: generating a keypair, requesting an airdrop, creating an SPL token mint, minting to an associated token account and transferring tokens to a new wallet.',
   },
   {
-    title: 'Digital Logic — VHDL Hardware Module',
+    title: 'Digital Logic: VHDL Hardware Module',
     href: 'https://github.com/edogenna/Digital-Logic-Project-2023',
     tags: ['VHDL', 'Vivado', 'FSM'],
     description:
-      'A hardware component, designed in a pair, that reads a memory address and an output channel from a 1-bit serial input and routes the word stored there to one of four 8-bit outputs. Verified with testbenches for corner cases, mid-run resets and stress runs; graded 30 / 30.',
+      'A hardware component I designed with a partner, graded 30 / 30. It reads a memory address and an output channel from a 1-bit serial input, then sends the word stored at that address to one of four 8-bit outputs. We verified it with testbenches for corner cases, resets in the middle of a run and stress runs.',
   },
 ];
 
 export const aiTools = {
   intro:
-    'Small apps I use every day, built with LLMs and AI coding agents. I come up with the idea and the requirements, then work with the agents to design, write, test and ship the code. Both are installable web apps that work offline and keep all data on the device — no accounts, no backend.',
+    'I use both of these apps every day. I built them with LLMs and AI coding agents: I come up with the idea and the requirements, then work with the agents to design, write, test and ship the code. Both are installable web apps that work offline and keep all data on the device, with no account or backend server.',
   apps: [
     {
       title: 'Daily Facts',
       href: '/daily-facts/',
       tags: ['PWA', 'JavaScript', 'Barcode scanning', 'Open Food Facts'],
       description:
-        'A food diary that installs on the iPhone home screen. Scan a barcode or search Open Food Facts to log calories and macros, save custom foods and recipes, and track daily goals, with backup export and restore.',
+        'A food diary that installs on the iPhone home screen. Scan a barcode or search Open Food Facts to log calories and macros, save your own foods and recipes, and track your daily goals. Backups can be exported and restored.',
     },
     {
       title: 'Gym Log',
       href: '/gym-planner/',
       tags: ['PWA', 'JavaScript', 'Offline'],
       description:
-        'A workout logger: build a program split into days, log sets, reps and weight with a rest timer that beeps or vibrates, track cardio distance and pace, and import or export the history as CSV.',
+        'A workout logger. Build a program split into days, then log sets, reps and weight while a rest timer beeps or vibrates between sets. It also tracks cardio distance and pace, and imports or exports your history as CSV.',
     },
   ] satisfies Project[],
 };
@@ -181,7 +181,7 @@ export const education: Entry[] = [
     org: 'University of Illinois at Chicago (UIC)',
     role: 'M.S. in Computer Science',
     period: 'Feb 2025 – Exp. Sept 2027',
-    location: 'Chicago, USA',
+    location: 'Chicago, IL',
     bullets: [
       'Double degree program with Politecnico di Milano.',
       'Courses: Network Security, Computer Systems Security, Cryptography, Neural Networks, Intro to AI, Intro to ML.',
@@ -193,9 +193,9 @@ export const education: Entry[] = [
     period: 'Mar 2024 – Exp. Sept 2027',
     location: 'Milan, Italy',
     bullets: [
-      'Focus on cybersecurity and artificial intelligence. GPA 28.14 / 30.',
+      'Specialization in cybersecurity. GPA 3.8 / 4.0 (28.14 / 30).',
       'Courses: Computer Security, Offensive and Defensive Security, Digital Forensics, Advanced Algorithms and Parallel Programming.',
-      'Merit-based scholarship as one of the top freshmen, plus annual tuition waivers for high academic standing.',
+      'Merit-based scholarship every year for consistently high grades.',
     ],
   },
   {
@@ -204,15 +204,16 @@ export const education: Entry[] = [
     period: 'Sep 2020 – Mar 2024',
     location: 'Milan, Italy',
     bullets: [
-      'Final grade 106 / 110, top 15% of the class.',
+      'Final grade 106 / 110, top 8% of the class.',
+      'Merit scholarship as a top incoming freshman, and tuition discounts every year.',
       'Athens program: a week-long intensive course on extreme value statistics at MINES ParisTech.',
     ],
   },
 ];
 
 export const skills: SkillGroup[] = [
-  { label: 'Security', items: ['Reverse engineering', 'Penetration testing', 'Vulnerability analysis', 'Fuzzing'] },
-  { label: 'Programming', items: ['C', 'C++', 'Python', 'Java', 'Assembly'] },
+  { label: 'Security', items: ['Reverse engineering', 'Binary exploitation', 'Vulnerability analysis', 'Web security', 'Fuzzing'] },
+  { label: 'Programming', items: ['C', 'C++', 'Python', 'Java', 'SQL', 'Assembly'] },
   { label: 'Tools', items: ['Ghidra', 'IDA Pro', 'pwntools', 'GDB', 'Burp Suite', 'Wireshark', 'Docker', 'Git', 'Linux'] },
-  { label: 'Languages', items: ['Italian (native)', 'English (C1)'] },
+  { label: 'Languages', items: ['Italian (native)', 'English (fluent)'] },
 ];

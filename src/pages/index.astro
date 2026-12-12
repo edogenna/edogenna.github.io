@@ -11,19 +11,39 @@ import {
   aiTools,
   education,
   experience,
+  links,
   profile,
   projects,
   research,
   skills,
   type Entry as EntryData,
   type Project,
-  type SkillGroup,
 } from '../data/cv';
 
 const sections = ['research', 'experience', 'projects', 'built-with-ai', 'education', 'skills'];
+
+// Structured data so search engines know who the page is about.
+const school = (org: string) => ({ '@type': 'CollegeOrUniversity', name: org.replace(/ \(.*\)$/, '') });
+const unique = (orgs: string[]) => [...new Set(orgs)].map(school);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: Astro.site?.href,
+  description: 'MS Computer Science student at UIC and Politecnico di Milano working on systems and AI security.',
+  jobTitle: 'Graduate Student Researcher',
+  worksFor: { '@type': 'Organization', name: 'Discovery Partners Institute' },
+  affiliation: unique(education.filter((e) => e.period.includes('Exp.')).map((e) => e.org)),
+  alumniOf: unique(education.filter((e) => !e.period.includes('Exp.')).map((e) => e.org)),
+  address: { '@type': 'PostalAddress', addressLocality: 'Chicago', addressRegion: 'IL', addressCountry: 'US' },
+  sameAs: links.filter((l) => l.href.startsWith('http')).map((l) => l.href),
+  knowsAbout: skills.find((g) => g.label === 'Security')?.items,
+};
+const jsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
 ---
 
 <Base title={profile.name} description={profile.description}>
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonLd} />
   <Header sections={sections} />
   <main id="main" class="container">
     <Hero />
@@ -60,14 +80,14 @@ const sections = ['research', 'experience', 'projects', 'built-with-ai', 'educat
     </Section>
 
     <Section id="skills">
-      <Collapsible id="skills" items={skills} listClass="skills" listTag="dl">
-        {(group: SkillGroup) => (
+      <dl class="skills">
+        {skills.map((group) => (
           <div class="skill-row">
             <dt class="mono">{group.label}</dt>
             <dd>{group.items.join(' · ')}</dd>
           </div>
-        )}
-      </Collapsible>
+        ))}
+      </dl>
     </Section>
   </main>
   <Footer />
