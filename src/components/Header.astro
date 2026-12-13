@@ -39,4 +39,53 @@ const { sections = [] } = Astro.props;
       localStorage.setItem('theme', next);
     } catch {}
   });
+
+  // Highlight the menu link of the section being read.
+  const nav = document.querySelector<HTMLElement>('.site-header nav');
+  if (nav) {
+    const navLinks = new Map(
+      [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
+    );
+    const sections = [...navLinks.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((s): s is HTMLElement => s !== null);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active: string | undefined;
+    let queued = false;
+
+    const show = (id: string | undefined) => {
+      navLinks.forEach((a, key) => {
+        if (key === id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      // On narrow screens the menu scrolls sideways: bring the active link into view.
+      const link = id ? navLinks.get(id) : undefined;
+      if (link && nav.scrollWidth > nav.clientWidth) {
+        const offset = link.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+        nav.scrollBy({ left: offset - (nav.clientWidth - link.offsetWidth) / 2, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
+    };
+
+    const update = () => {
+      queued = false;
+      const line = window.innerHeight * 0.35;
+      let current = sections.filter((s) => s.getBoundingClientRect().top <= line).at(-1)?.id;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom && sections.length) current = sections[sections.length - 1].id;
+      if (current !== active) {
+        active = current;
+        show(current);
+      }
+    };
+
+    const schedule = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
 </script>

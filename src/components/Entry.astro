@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import Tags from './Tags.astro';
 import type { Entry } from '../data/cv';
@@ -7,29 +8,37 @@ interface Props {
   entry: Entry;
 }
 
-const { org, role, period, location, href, tags, bullets } = Astro.props.entry;
+const { org, role, period, location, href, tags, bullets, logo } = Astro.props.entry;
 ---
 
-<article class="entry">
-  <div class="entry-head">
-    <h3 class="entry-org">
-      {href ? (
-        <a href={href} target="_blank" rel="noopener">
-          {org}
-          <Icon name="arrow" />
-        </a>
-      ) : (
-        org
-      )}
-    </h3>
-    <p class="entry-period mono">{period}</p>
+<article class:list={['entry', { 'has-logo': logo }]}>
+  {logo && (
+    <div class:list={['entry-logo', { 'is-mark': !('image' in logo) }]} aria-hidden="true">
+      {'image' in logo && <Image src={logo.image} alt="" width={44} densities={[1, 2, 3]} />}
+      {'icon' in logo && <Icon name={logo.icon} />}
+    </div>
+  )}
+  <div class="entry-body">
+    <div class="entry-head">
+      <h3 class="entry-org">
+        {href ? (
+          <a href={href} target="_blank" rel="noopener">
+            {org}
+            <Icon name="arrow" />
+          </a>
+        ) : (
+          org
+        )}
+      </h3>
+      <p class="entry-period mono">{period}</p>
+    </div>
+    <p class="entry-role">
+      {role}
+      {location && <span class="entry-location"> · {location}</span>}
+    </p>
+    {tags && <Tags tags={tags} />}
+    <ul class="entry-bullets">
+      {bullets.map((bullet) => <li>{bullet}</li>)}
+    </ul>
   </div>
-  <p class="entry-role">
-    {role}
-    {location && <span class="entry-location"> · {location}</span>}
-  </p>
-  {tags && <Tags tags={tags} />}
-  <ul class="entry-bullets">
-    {bullets.map((bullet) => <li>{bullet}</li>)}
-  </ul>
 </article>

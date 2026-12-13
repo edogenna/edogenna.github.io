@@ -1,10 +1,23 @@
 // Single source of truth for the site. To update the CV, edit this file and
 // replace public/cv_Edoardo_Gennaretti.pdf.
 
+import type { ImageMetadata } from 'astro';
+import dailyFactsShot from '../assets/apps/daily-facts.png';
+import gymLogShot from '../assets/apps/gym-log.png';
+import atmosiaLogo from '../assets/logos/atmosia.png';
+import captureTheFlameLogo from '../assets/logos/capture-the-flame.png';
+import cyberChallengeLogo from '../assets/logos/cyberchallenge.png';
+import dpiLogo from '../assets/logos/dpi.png';
+import polimiLogo from '../assets/logos/polimi.png';
+import uicLogo from '../assets/logos/uic.png';
+import type { IconName } from '../components/icons';
+import type { ArtName } from '../components/art';
+
 export interface Link {
   label: string;
   href: string;
   icon: 'github' | 'linkedin' | 'mail' | 'file';
+  primary?: boolean;
 }
 
 export interface Entry {
@@ -15,6 +28,8 @@ export interface Entry {
   href?: string;
   tags?: string[];
   bullets: string[];
+  /** Shown in a small square beside the entry: a logo, or an icon when there is no logo. */
+  logo?: { image: ImageMetadata } | { icon: IconName };
 }
 
 export interface Project {
@@ -22,6 +37,10 @@ export interface Project {
   description: string;
   tags: string[];
   href?: string;
+  /** A phone screenshot shown beside the description. */
+  image?: { src: ImageMetadata; alt: string };
+  /** A drawing shown across the top of the card. */
+  art?: ArtName;
 }
 
 export interface SkillGroup {
@@ -34,9 +53,9 @@ export const profile = {
   tagline: 'MS Computer Science @ UIC & PoliMi · Security research',
   location: 'Chicago, IL',
   bio: [
-    'I am a Computer Science master’s student in the double degree program between UIC and Politecnico di Milano.',
-    'For my thesis I study how malicious skills can hijack AI agents, and how to stop them. I also play CTFs, where I was a CyberChallenge.IT national finalist, and write challenges for the ones I help organize.',
-    'I am looking for an internship or a full-time role in security or software engineering. I can start an internship at any time, so feel free to get in touch.',
+    'I am a Computer Science master’s student in the double degree program between the University of Illinois Chicago (UIC) and Politecnico di Milano (PoliMi).',
+    'For my thesis, I am studying how malicious skills can hijack AI agents, and how to stop them. I also play CTFs, where I was a CyberChallenge.IT national finalist, and write challenges for the ones I help organize.',
+    'I am looking for an internship or a full-time role in security or software engineering.',
   ],
   description:
     'Personal site of Edoardo Gennaretti, an MS Computer Science student at UIC and Politecnico di Milano working on systems and AI security, fuzzing and CTFs.',
@@ -46,12 +65,13 @@ export const links: Link[] = [
   { label: 'GitHub', href: 'https://github.com/edogenna', icon: 'github' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/edoardogennaretti', icon: 'linkedin' },
   { label: 'Email', href: 'mailto:edo.gennaretti@gmail.com', icon: 'mail' },
-  { label: 'CV (PDF)', href: '/cv_Edoardo_Gennaretti.pdf', icon: 'file' },
+  { label: 'CV', href: '/cv_Edoardo_Gennaretti.pdf', icon: 'file', primary: true },
 ];
 
 export const research: Entry[] = [
   {
     org: 'Master’s Thesis: Security of AI Agents',
+    logo: { icon: 'cap' },
     role: 'UIC & Politecnico di Milano',
     period: 'In progress',
     tags: ['Python', 'MCP', 'OpenClaw'],
@@ -62,6 +82,7 @@ export const research: Entry[] = [
   },
   {
     org: 'Discovery Partners Institute (DPI)',
+    logo: { image: dpiLogo },
     role: 'Graduate Student Researcher · Systems and Internet Security Lab',
     period: 'Nov 2025 – Present',
     location: 'Chicago, IL',
@@ -76,6 +97,7 @@ export const research: Entry[] = [
 export const experience: Entry[] = [
   {
     org: 'UIC Capture the Flame',
+    logo: { image: captureTheFlameLogo },
     role: 'Organizer & Challenge Author',
     period: 'Oct 2025 – Apr 2026',
     location: 'Chicago, IL',
@@ -87,6 +109,7 @@ export const experience: Entry[] = [
   },
   {
     org: 'CyberChallenge.IT',
+    logo: { image: cyberChallengeLogo },
     role: 'CTF National Finalist',
     period: 'Jan 2025 – Jul 2025',
     location: 'Milan, Italy',
@@ -98,6 +121,7 @@ export const experience: Entry[] = [
   },
   {
     org: 'Atmosia (start-up)',
+    logo: { image: atmosiaLogo },
     role: 'Co-founder & Software Developer',
     period: 'Oct 2021 – Nov 2023',
     location: 'Milan, Italy',
@@ -113,6 +137,7 @@ export const experience: Entry[] = [
 export const projects: Project[] = [
   {
     title: 'Capture the Flame: CTF Challenges',
+    art: 'terminal',
     href: 'https://github.com/edogenna/Capture-The-Flame/tree/main',
     tags: ['C', 'Python', 'Reverse engineering', 'Crypto'],
     description:
@@ -120,6 +145,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Deep Learning: Image Classification & Segmentation',
+    art: 'network',
     href: 'https://github.com/edogenna/Artificial-Neural-Network-and-Deep-Learning',
     tags: ['Python', 'TensorFlow', 'Keras'],
     description:
@@ -127,6 +153,7 @@ export const projects: Project[] = [
   },
   {
     title: 'My Shelfie',
+    art: 'shelf',
     href: 'https://github.com/edogenna/My-Shelfie-progetto-ing-sw-22-23',
     tags: ['Java', 'RMI', 'Sockets', 'JUnit'],
     description:
@@ -134,6 +161,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Wordle in C',
+    art: 'tiles',
     href: 'https://github.com/edogenna/Wordle-Game-Project-API-2022',
     tags: ['C11', 'Data structures', 'Valgrind'],
     description:
@@ -141,6 +169,7 @@ export const projects: Project[] = [
   },
   {
     title: 'MasterZ Solana',
+    art: 'token',
     href: 'https://github.com/edogenna/MasterZ-Solana',
     tags: ['TypeScript', 'Solana', 'web3.js', 'SPL Token'],
     description:
@@ -148,6 +177,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Digital Logic: VHDL Hardware Module',
+    art: 'waveform',
     href: 'https://github.com/edogenna/Digital-Logic-Project-2023',
     tags: ['VHDL', 'Vivado', 'FSM'],
     description:
@@ -163,6 +193,10 @@ export const aiTools = {
       title: 'Daily Facts',
       href: '/daily-facts/',
       tags: ['PWA', 'JavaScript', 'Barcode scanning', 'Open Food Facts'],
+      image: {
+        src: dailyFactsShot,
+        alt: 'Daily Facts on a phone, with a sample day: 1,232 of 2,000 kcal eaten, and bars for protein, carbohydrate and fat.',
+      },
       description:
         'A food diary that installs on the iPhone home screen. Scan a barcode or search Open Food Facts to log calories and macros, save your own foods and recipes, and track your daily goals. Backups can be exported and restored.',
     },
@@ -170,6 +204,10 @@ export const aiTools = {
       title: 'Gym Log',
       href: '/gym-planner/',
       tags: ['PWA', 'JavaScript', 'Offline'],
+      image: {
+        src: gymLogShot,
+        alt: 'Gym Log on a phone, during a sample Push workout: three bench press sets with weight and reps, and the rest timer at 2:00.',
+      },
       description:
         'A workout logger. Build a program split into days, then log sets, reps and weight while a rest timer beeps or vibrates between sets. It also tracks cardio distance and pace, and imports or exports your history as CSV.',
     },
@@ -178,7 +216,8 @@ export const aiTools = {
 
 export const education: Entry[] = [
   {
-    org: 'University of Illinois at Chicago (UIC)',
+    org: 'University of Illinois Chicago (UIC)',
+    logo: { image: uicLogo },
     role: 'M.S. in Computer Science',
     period: 'Feb 2025 – Exp. Sept 2027',
     location: 'Chicago, IL',
@@ -189,6 +228,7 @@ export const education: Entry[] = [
   },
   {
     org: 'Politecnico di Milano (PoliMi)',
+    logo: { image: polimiLogo },
     role: 'M.S. in Computer Science and Engineering',
     period: 'Mar 2024 – Exp. Sept 2027',
     location: 'Milan, Italy',
@@ -200,6 +240,7 @@ export const education: Entry[] = [
   },
   {
     org: 'Politecnico di Milano (PoliMi)',
+    logo: { image: polimiLogo },
     role: 'B.S. in Computer Science and Engineering',
     period: 'Sep 2020 – Mar 2024',
     location: 'Milan, Italy',

@@ -17,7 +17,7 @@ import { links, profile } from '../data/cv';
       return (
         <li>
           <a
-            class:list={['button', { primary: link.icon === 'file' }]}
+            class:list={['button', { primary: link.primary }]}
             href={link.href}
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener' : undefined}

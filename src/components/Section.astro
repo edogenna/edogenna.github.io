@@ -1,13 +1,26 @@
 ---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
 interface Props {
   id: string;
 }
 
 const { id } = Astro.props;
+const icons: Record<string, IconName> = {
+  research: 'flask',
+  experience: 'briefcase',
+  projects: 'code',
+  'built-with-ai': 'sparkles',
+  education: 'cap',
+  skills: 'terminal',
+};
+const icon = icons[id];
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <h2 id={`${id}-title`} class="section-title mono">
+    {icon && <span class="section-icon" aria-hidden="true"><Icon name={icon} /></span>}
     <span class="path" aria-hidden="true">~/</span>{id}
   </h2>
   <slot />

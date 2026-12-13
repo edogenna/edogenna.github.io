@@ -1,0 +1,164 @@
+---
+// Small drawings across the top of the project cards. They use the theme colors through
+// the classes styled in global.css (.art .fa, .sb, ...), so they follow light and dark mode.
+import type { ArtName } from './art';
+
+interface Props {
+  name: ArtName;
+}
+
+const { name } = Astro.props;
+
+// Faint hex dump at the sides of the terminal.
+const hexRows = [
+  '7f 45 4c 46 02 01', '48 89 e5 31 c0 c3', '66 6c 61 67 7b 00', '0f 05 eb fe 90 90',
+  'de ad be ef 13 37', '41 41 41 41 41 41',
+];
+
+// A small neural network: node positions per layer.
+const layers = [
+  { x: 270, ys: [30, 50, 70, 90], cls: 'fb' },
+  { x: 320, ys: [24, 42, 60, 78, 96], cls: 'fs sa' },
+  { x: 370, ys: [40, 60, 80], cls: 'fa' },
+];
+const edges = layers.slice(0, -1).flatMap((layer, i) =>
+  layer.ys.flatMap((y1) => layers[i + 1].ys.map((y2) => ({ x1: layer.x, y1, x2: layers[i + 1].x, y2 }))),
+);
+// The input image: a round cell on a 7 x 7 pixel grid.
+const pixels = Array.from({ length: 49 }, (_, i) => {
+  const cx = i % 7, cy = Math.floor(i / 7);
+  const d = Math.hypot(cx - 3, cy - 3);
+  return { x: 176 + cx * 9, y: 29 + cy * 9, o: d < 1.6 ? 0.95 : d < 2.6 ? 0.6 : d < 3.3 ? 0.25 : 0.08 };
+});
+const bars = [
+  { w: 58, cls: 'fa' }, { w: 22, cls: 'fm' }, { w: 14, cls: 'fm' }, { w: 8, cls: 'fm' },
+];
+
+// A board and a bookshelf of 5 columns and 6 rows, filled from the bottom.
+const tileCls = ['fa', 'fb', 'fm', 'fb', 'fa', 'fm'];
+const board = [
+  [0, 1, 1, 0, 0], [1, 1, 0, 1, 0], [0, 1, 1, 1, 1], [1, 0, 1, 1, 0], [0, 0, 1, 0, 0],
+].flatMap((row, r) => row.map((on, c) => ({ x: 232 + c * 13, y: 29 + r * 13, on, cls: tileCls[(r * 5 + c) % 6] })));
+const heights = [3, 5, 2, 4, 6];
+const shelf = heights.flatMap((h, c) =>
+  Array.from({ length: 6 }, (_, r) => ({ x: 348 + c * 12, y: 24 + r * 12, on: r >= 6 - h, cls: tileCls[(c * 2 + r) % 6] })),
+);
+
+// Two guesses: QUEUE, then TREES. g = right place, p = in the word, x = not in it.
+const guesses = [
+  { word: 'QUEUE', marks: 'xxgxp' },
+  { word: 'TREES', marks: 'ggggg' },
+];
+const markCls = { g: 'fa', p: 'fb', x: 'fm' } as const;
+
+// Timing diagram: clock, serial input and the output bus.
+const step = 24, x0 = 164, periods = 14;
+let clk = `M${x0} 38`;
+for (let i = 0; i < periods; i++) {
+  const x = x0 + i * step;
+  clk += ` H${x + step / 2} V26 H${x + step} V38`;
+}
+const bits = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0];
+let input = `M${x0} ${bits[0] ? 52 : 64}`;
+bits.forEach((b, i) => {
+  const x = x0 + i * step, y = b ? 52 : 64;
+  input += ` V${y} H${x + step}`;
+});
+const bus = [
+  { from: 0, to: 5, label: '' }, { from: 5, to: 9, label: '0x3A' }, { from: 9, to: 14, label: '0x7F' },
+].map(({ from, to, label }) => {
+  const a = x0 + from * step, b = x0 + to * step, top = 76, bottom = 94, mid = 85;
+  return { d: `M${a} ${mid} L${a + 5} ${top} H${b - 5} L${b} ${mid} L${b - 5} ${bottom} H${a + 5} Z`, label, cx: (a + b) / 2 };
+});
+---
+
+<svg class="art" viewBox="0 0 640 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {name === 'terminal' && (
+    <g>
+      {hexRows.map((row, i) => (
+        <>
+          <text class="tx tf" x="62" y={30 + i * 14}>{row}</text>
+          <text class="tx tf" x="470" y={30 + i * 14}>{hexRows[(i + 3) % hexRows.length]}</text>
+        </>
+      ))}
+      <rect class="fs sm" x="200" y="20" width="240" height="80" rx="8" stroke-width="1.5" />
+      <path class="sm" d="M200 36h240" stroke-width="1.5" />
+      <circle class="fm" cx="214" cy="28" r="3.5" />
+      <circle class="fm" cx="226" cy="28" r="3.5" />
+      <circle class="fm" cx="238" cy="28" r="3.5" />
+      <text class="tx ft" x="214" y="56">$ ./keygen</text>
+      <text class="tx tm" x="214" y="73">key: 7F3A-91C2-0B5E</text>
+      <text class="tx ta" x="214" y="90">flag{"{"}...{"}"}</text>
+      <rect class="fa blink" x="285" y="80" width="7" height="12" />
+    </g>
+  )}
+
+  {name === 'network' && (
+    <g>
+      {pixels.map((p) => <rect class="fb" x={p.x} y={p.y} width="8" height="8" rx="1.5" opacity={p.o} />)}
+      <path class="sm" d="M244 60h14" stroke-width="1.5" stroke-dasharray="3 3" />
+      {edges.map((e) => <line class="sm" x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke-width="1" />)}
+      {layers.map((layer) => layer.ys.map((y) => <circle class={layer.cls} cx={layer.x} cy={y} r="6" stroke-width="2" />))}
+      <path class="sm" d="M384 60h14" stroke-width="1.5" stroke-dasharray="3 3" />
+      {bars.map((bar, i) => <rect class={bar.cls} x="408" y={36 + i * 14} width={bar.w} height="8" rx="2" />)}
+      <text class="tx ta" x="472" y="44">0.86</text>
+    </g>
+  )}
+
+  {name === 'shelf' && (
+    <g>
+      {board.map((t) => <rect class={t.on ? t.cls : 'fm'} x={t.x} y={t.y} width="11" height="11" rx="2" opacity={t.on ? 1 : 0.35} />)}
+      <path class="sa" d="M306 60h22m-6-5 6 5-6 5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <rect class="sm" x="342" y="18" width="70" height="84" rx="5" stroke-width="1.5" fill="none" />
+      {shelf.map((t) => <rect class={t.on ? t.cls : 'fm'} x={t.x} y={t.y} width="10" height="10" rx="2" opacity={t.on ? 1 : 0.25} />)}
+    </g>
+  )}
+
+  {name === 'tiles' && (
+    <g>
+      {guesses.map((guess, r) =>
+        [...guess.word].map((letter, c) => (
+          <>
+            <rect class={markCls[guess.marks[c] as 'g' | 'p' | 'x']} x={223 + c * 40} y={20 + r * 40} width="34" height="34" rx="4" />
+            <text class:list={['tile-letter', guess.marks[c] === 'x' ? 'ft' : 'fbg']} x={240 + c * 40} y={43 + r * 40}>{letter}</text>
+          </>
+        )),
+      )}
+    </g>
+  )}
+
+  {name === 'token' && (
+    <g>
+      <circle class="fs sb" cx="230" cy="54" r="22" stroke-width="2" />
+      <circle class="sb" cx="223" cy="54" r="6" stroke-width="2.5" fill="none" />
+      <path class="sb" d="M229 54h13m-4 0v6m-5-6v4" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path class="sm" d="M258 54h36m-6-5 6 5-6 5" stroke-width="1.5" fill="none" stroke-dasharray="4 3" stroke-linecap="round" />
+      <circle class="fa" cx="320" cy="54" r="22" />
+      <circle class="sbg" cx="320" cy="54" r="16" stroke-width="1.5" fill="none" opacity="0.6" />
+      <text class="tx fbg mid" x="320" y="58">SPL</text>
+      <path class="sm" d="M346 54h36m-6-5 6 5-6 5" stroke-width="1.5" fill="none" stroke-dasharray="4 3" stroke-linecap="round" />
+      <rect class="fs sb" x="390" y="38" width="42" height="32" rx="6" stroke-width="2" />
+      <path class="sb" d="M432 48h-10a6 6 0 0 0 0 12h10" stroke-width="2" fill="none" />
+      <circle class="fb" cx="423" cy="54" r="2" />
+      <text class="tx tm mid small" x="230" y="96">keypair</text>
+      <text class="tx tm mid small" x="320" y="96">token mint</text>
+      <text class="tx tm mid small" x="411" y="96">new wallet</text>
+    </g>
+  )}
+
+  {name === 'waveform' && (
+    <g>
+      <text class="tx tm end small" x="154" y="36">clk</text>
+      <text class="tx tm end small" x="154" y="62">in</text>
+      <text class="tx tm end small" x="154" y="89">out</text>
+      <path class="sm" d={clk} stroke-width="1.5" fill="none" />
+      <path class="sb" d={input} stroke-width="2" fill="none" stroke-linejoin="round" />
+      {bus.map((b) => (
+        <>
+          <path class:list={[b.label ? 'fs sa' : 'sm']} d={b.d} stroke-width="1.5" fill={b.label ? undefined : 'none'} />
+          {b.label && <text class="tx ta mid small" x={b.cx} y="89">{b.label}</text>}
+        </>
+      ))}
+    </g>
+  )}
+</svg>
