@@ -472,7 +472,7 @@ a:hover {
   gap: 2rem;
 }
 
-/* A logo, or an icon, in a small square beside the entry. */
+/* A logo in a small square beside the entry. */
 .entry.has-logo {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -496,17 +496,6 @@ a:hover {
   height: 100%;
 }
 
-.entry-logo.is-mark {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) var(--tint), var(--surface));
-  border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
-}
-
-.entry-logo .icon {
-  width: 20px;
-  height: 20px;
-}
-
 @media (max-width: 480px) {
   .entry.has-logo {
     grid-template-columns: 36px minmax(0, 1fr);
@@ -517,11 +506,6 @@ a:hover {
     width: 36px;
     height: 36px;
     border-radius: 9px;
-  }
-
-  .entry-logo .icon {
-    width: 17px;
-    height: 17px;
   }
 }
 

@@ -29,7 +29,7 @@ When either app changes, run `npm run shots` (needs Google Chrome). It opens the
 
 ## Logos
 
-The logos beside the entries are in [`src/assets/logos/`](src/assets/logos/), cropped and placed on white squares:
+The logos beside the entries are in [`src/assets/logos/`](src/assets/logos/). Most are cropped and placed on white squares:
 
 - UIC: [University of Illinois at Chicago circle logo](https://commons.wikimedia.org/wiki/File:University_of_Illinois_at_Chicago_circle_logo.svg), Wikimedia Commons, public domain.
 - PoliMi: [Politecnico di Milano wordmark (2024)](https://commons.wikimedia.org/wiki/File:Politecnico_di_Milano_-_wordmark_(Italy,_2024).svg), Wikimedia Commons, public domain.
@@ -37,8 +37,9 @@ The logos beside the entries are in [`src/assets/logos/`](src/assets/logos/), cr
 - CyberChallenge.IT: the mark from the logo on [cyberchallenge.it](https://cyberchallenge.it/).
 - Capture the Flame: the profile picture of the [Capture-The-Flame](https://github.com/Capture-The-Flame) GitHub organization.
 - Atmosia: the start-up's app icon.
+- Thesis: a graduation cap drawn for this site, in the site's green and blue.
 
-The thesis has no logo, so it shows an icon instead (set with `logo` in `src/data/cv.ts`).
+Each entry's logo is set with `logo` in `src/data/cv.ts`.
 
 ## Deploy
 

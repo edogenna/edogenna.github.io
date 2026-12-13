@@ -9,8 +9,8 @@ import captureTheFlameLogo from '../assets/logos/capture-the-flame.png';
 import cyberChallengeLogo from '../assets/logos/cyberchallenge.png';
 import dpiLogo from '../assets/logos/dpi.png';
 import polimiLogo from '../assets/logos/polimi.png';
+import thesisLogo from '../assets/logos/thesis.png';
 import uicLogo from '../assets/logos/uic.png';
-import type { IconName } from '../components/icons';
 import type { ArtName } from '../components/art';
 
 export interface Link {
@@ -28,8 +28,8 @@ export interface Entry {
   href?: string;
   tags?: string[];
   bullets: string[];
-  /** Shown in a small square beside the entry: a logo, or an icon when there is no logo. */
-  logo?: { image: ImageMetadata } | { icon: IconName };
+  /** The logo shown in a small square beside the entry. */
+  logo?: ImageMetadata;
 }
 
 export interface Project {
@@ -71,7 +71,7 @@ export const links: Link[] = [
 export const research: Entry[] = [
   {
     org: 'Master’s Thesis: Security of AI Agents',
-    logo: { icon: 'cap' },
+    logo: thesisLogo,
     role: 'UIC & Politecnico di Milano',
     period: 'In progress',
     tags: ['Python', 'MCP', 'OpenClaw'],
@@ -82,7 +82,7 @@ export const research: Entry[] = [
   },
   {
     org: 'Discovery Partners Institute (DPI)',
-    logo: { image: dpiLogo },
+    logo: dpiLogo,
     role: 'Graduate Student Researcher · Systems and Internet Security Lab',
     period: 'Nov 2025 – Present',
     location: 'Chicago, IL',
@@ -97,7 +97,7 @@ export const research: Entry[] = [
 export const experience: Entry[] = [
   {
     org: 'UIC Capture the Flame',
-    logo: { image: captureTheFlameLogo },
+    logo: captureTheFlameLogo,
     role: 'Organizer & Challenge Author',
     period: 'Oct 2025 – Apr 2026',
     location: 'Chicago, IL',
@@ -109,7 +109,7 @@ export const experience: Entry[] = [
   },
   {
     org: 'CyberChallenge.IT',
-    logo: { image: cyberChallengeLogo },
+    logo: cyberChallengeLogo,
     role: 'CTF National Finalist',
     period: 'Jan 2025 – Jul 2025',
     location: 'Milan, Italy',
@@ -121,7 +121,7 @@ export const experience: Entry[] = [
   },
   {
     org: 'Atmosia (start-up)',
-    logo: { image: atmosiaLogo },
+    logo: atmosiaLogo,
     role: 'Co-founder & Software Developer',
     period: 'Oct 2021 – Nov 2023',
     location: 'Milan, Italy',
@@ -217,7 +217,7 @@ export const aiTools = {
 export const education: Entry[] = [
   {
     org: 'University of Illinois Chicago (UIC)',
-    logo: { image: uicLogo },
+    logo: uicLogo,
     role: 'M.S. in Computer Science',
     period: 'Feb 2025 – Exp. Sept 2027',
     location: 'Chicago, IL',
@@ -228,7 +228,7 @@ export const education: Entry[] = [
   },
   {
     org: 'Politecnico di Milano (PoliMi)',
-    logo: { image: polimiLogo },
+    logo: polimiLogo,
     role: 'M.S. in Computer Science and Engineering',
     period: 'Mar 2024 – Exp. Sept 2027',
     location: 'Milan, Italy',
@@ -240,7 +240,7 @@ export const education: Entry[] = [
   },
   {
     org: 'Politecnico di Milano (PoliMi)',
-    logo: { image: polimiLogo },
+    logo: polimiLogo,
     role: 'B.S. in Computer Science and Engineering',
     period: 'Sep 2020 – Mar 2024',
     location: 'Milan, Italy',

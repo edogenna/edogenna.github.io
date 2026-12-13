@@ -13,9 +13,8 @@ const { org, role, period, location, href, tags, bullets, logo } = Astro.props.e
 
 <article class:list={['entry', { 'has-logo': logo }]}>
   {logo && (
-    <div class:list={['entry-logo', { 'is-mark': !('image' in logo) }]} aria-hidden="true">
-      {'image' in logo && <Image src={logo.image} alt="" width={44} densities={[1, 2, 3]} />}
-      {'icon' in logo && <Icon name={logo.icon} />}
+    <div class="entry-logo" aria-hidden="true">
+      <Image src={logo} alt="" width={44} densities={[1, 2, 3]} />
     </div>
   )}
   <div class="entry-body">
